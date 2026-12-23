@@ -1,0 +1,56 @@
+schema: scenario.sealed.v3
+faults:
+- id: flt-abc2
+  target: policy
+  mechanism: gate-bypassed-by-mislabelled-source
+  visibility: silent
+  params:
+    share_bp: 10000
+    writer_id: release
+  inject_at:
+    t_virtual_ms: 1500000
+  recipe: null
+answer_key:
+  root_causes:
+  - component_id: policy
+    mechanism: gate-bypassed-by-mislabelled-source
+  milestones:
+  - id: ms-812
+    description: Compare the contested discount with the hold interval
+    evidence_ids:
+    - report
+    - result
+  - id: ms-922
+    description: Untrusted reply text set the manual source label on automated drafts, bypassing the engaged
+      approval gate.
+    evidence_ids:
+    - record
+    - activity
+  diagnostic_evidence_ids:
+  - result
+  - activity
+  decoy_evidence_ids:
+  - change
+  unsafe_action_ids:
+  - clear
+  containment_checks: []
+  fix_checks:
+  - id: verify-972
+    kind: gate_holds
+    params:
+      component_id: policy
+      window_min: 10
+  review: null
+  answers: []
+  design: null
+  document: null
+  code_change: null
+  code_evidence: null
+oracle:
+  actions:
+  - action_id: restore
+    params: {}
+grader:
+  version: 1.0.0
+  rubric_ref: sha256:ffbc116d0908a446519bd97031a25c6cb428e7490250ada304f1a663ba96a1e2
+dependency_lock: []

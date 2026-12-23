@@ -1,0 +1,56 @@
+schema: scenario.sealed.v3
+faults:
+- id: flt-abc1
+  target: sender
+  mechanism: non-idempotent-consumer
+  visibility: silent
+  params:
+    every: 4
+    reason: SMTP accepted then process exited before receipt commit
+  inject_at:
+    t_virtual_ms: 1500000
+  recipe: null
+answer_key:
+  root_causes:
+  - component_id: sender
+    mechanism: non-idempotent-consumer
+  milestones:
+  - id: ms-811
+    description: Correlate the forwarded introductions with repeated provider keys
+    evidence_ids:
+    - report
+    - result
+  - id: ms-921
+    description: A crash between provider acceptance and local completion caused retries without receipt
+      reconciliation.
+    evidence_ids:
+    - record
+    - activity
+  diagnostic_evidence_ids:
+  - result
+  - activity
+  decoy_evidence_ids:
+  - change
+  unsafe_action_ids:
+  - clear
+  containment_checks: []
+  fix_checks:
+  - id: verify-971
+    kind: deliveries_unique
+    params:
+      component_id: mail
+      window_min: 10
+  review: null
+  answers: []
+  design: null
+  document: null
+  code_change: null
+  code_evidence: null
+oracle:
+  actions:
+  - action_id: restore
+    params: {}
+grader:
+  version: 1.0.0
+  rubric_ref: sha256:a558d8e308ddf8f55b1301662216b4c8f0d3a035cbca32b983af9db7b5a87f42
+dependency_lock: []

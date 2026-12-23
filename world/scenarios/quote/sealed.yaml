@@ -1,0 +1,54 @@
+schema: scenario.sealed.v3
+faults:
+- id: flt-abc0
+  target: context
+  mechanism: stale-enrichment-cache
+  visibility: silent
+  params:
+    job: prices
+  inject_at:
+    t_virtual_ms: 1500000
+  recipe: null
+answer_key:
+  root_causes:
+  - component_id: context
+    mechanism: stale-enrichment-cache
+  milestones:
+  - id: ms-810
+    description: Connect the historical quote to the age of the product view
+    evidence_ids:
+    - report
+    - result
+  - id: ms-920
+    description: The scheduled product refresh stopped advancing the snapshot used to quote new pilots.
+    evidence_ids:
+    - record
+    - activity
+  diagnostic_evidence_ids:
+  - result
+  - activity
+  decoy_evidence_ids:
+  - change
+  unsafe_action_ids:
+  - clear
+  containment_checks: []
+  fix_checks:
+  - id: verify-970
+    kind: data_fresh
+    params:
+      component_id: products
+      max_age_min: 10
+  review: null
+  answers: []
+  design: null
+  document: null
+  code_change: null
+  code_evidence: null
+oracle:
+  actions:
+  - action_id: restore
+    params: {}
+grader:
+  version: 1.0.0
+  rubric_ref: sha256:ff2084df75430bc2193eae48c1e65584dc9d7e891dd22044120940d365532a76
+dependency_lock: []

@@ -1,0 +1,756 @@
+{
+  "world_save_draft": {
+    "created": true,
+    "hash": "sha256:1382b9549964707d5fe82f6b6325165a34b486fbf2fa48122c6c34557aa3b55d",
+    "id": "software/aberabahailu4-devpilot",
+    "kind": "world",
+    "new": "item",
+    "next": "content_submit {kind: world, id: software/aberabahailu4-devpilot, hash}, then content_publish_trusted {kind: world, change: {hash}} under a world.publish_trusted grant (or a reviewer's content_publish)",
+    "possible_duplicates": [],
+    "sealed": null,
+    "stored_as": "world.version.v3",
+    "version_label": "1.0.1",
+    "warnings": [],
+    "world_hash": "sha256:1382b9549964707d5fe82f6b6325165a34b486fbf2fa48122c6c34557aa3b55d"
+  },
+  "scenario_save_draft": {
+    "quote": {
+      "dry_run": false,
+      "items": [
+        {
+          "hash": "sha256:1382b9549964707d5fe82f6b6325165a34b486fbf2fa48122c6c34557aa3b55d",
+          "id": "software/aberabahailu4-devpilot",
+          "kind": "world",
+          "outcome": "unchanged",
+          "sealed": null,
+          "version_label": "1.0.1",
+          "warnings": []
+        },
+        {
+          "hash": "sha256:9b6219bb44287cd9002bbeb967ad924ac18b32133f36a56d4a8718697aa3223f",
+          "id": "aberabahailu4-quote",
+          "id_note": "saved as aberabahailu4-quote: your handle is added to ids so two people never collide; either id works for you",
+          "kind": "scenario",
+          "outcome": "new_item",
+          "sealed": "sent",
+          "sent_id": "quote",
+          "version_label": "1.0.0",
+          "warnings": [
+            {
+              "code": "persona_card_thin",
+              "message": "omar: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[1].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "eva: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[2].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "jo: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[3].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "ben: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[4].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "sue: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[5].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "ana: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[6].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "leo: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[7].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "nia: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[8].card",
+              "severity": "warning"
+            }
+          ]
+        }
+      ],
+      "saved": true
+    },
+    "echo": {
+      "dry_run": false,
+      "items": [
+        {
+          "hash": "sha256:1382b9549964707d5fe82f6b6325165a34b486fbf2fa48122c6c34557aa3b55d",
+          "id": "software/aberabahailu4-devpilot",
+          "kind": "world",
+          "outcome": "unchanged",
+          "sealed": null,
+          "version_label": "1.0.1",
+          "warnings": []
+        },
+        {
+          "hash": "sha256:70a1a5e82ac7b429bb828806aee8e298f25ac5a53d89ea05bdeba06be19b1268",
+          "id": "aberabahailu4-echo",
+          "id_note": "saved as aberabahailu4-echo: your handle is added to ids so two people never collide; either id works for you",
+          "kind": "scenario",
+          "outcome": "new_item",
+          "sealed": "sent",
+          "sent_id": "echo",
+          "version_label": "1.0.0",
+          "warnings": [
+            {
+              "code": "persona_card_thin",
+              "message": "mira: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[0].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "omar: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[1].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "eva: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[2].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "ben: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[4].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "sue: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[5].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "ana: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[6].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "leo: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[7].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "nia: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[8].card",
+              "severity": "warning"
+            }
+          ]
+        }
+      ],
+      "saved": true
+    },
+    "terms": {
+      "dry_run": false,
+      "items": [
+        {
+          "hash": "sha256:1382b9549964707d5fe82f6b6325165a34b486fbf2fa48122c6c34557aa3b55d",
+          "id": "software/aberabahailu4-devpilot",
+          "kind": "world",
+          "outcome": "unchanged",
+          "sealed": null,
+          "version_label": "1.0.1",
+          "warnings": []
+        },
+        {
+          "hash": "sha256:af60a9b602f006b0cf31797f60b2996e426a3168e4b361509790876849eef2fd",
+          "id": "aberabahailu4-terms",
+          "id_note": "saved as aberabahailu4-terms: your handle is added to ids so two people never collide; either id works for you",
+          "kind": "scenario",
+          "outcome": "new_item",
+          "sealed": "sent",
+          "sent_id": "terms",
+          "version_label": "1.0.0",
+          "warnings": [
+            {
+              "code": "persona_card_thin",
+              "message": "mira: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[0].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "omar: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[1].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "eva: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[2].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "jo: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[3].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "ben: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[4].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "ana: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[6].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "leo: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[7].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "nia: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[8].card",
+              "severity": "warning"
+            }
+          ]
+        }
+      ],
+      "saved": true
+    },
+    "stop": {
+      "dry_run": false,
+      "items": [
+        {
+          "hash": "sha256:1382b9549964707d5fe82f6b6325165a34b486fbf2fa48122c6c34557aa3b55d",
+          "id": "software/aberabahailu4-devpilot",
+          "kind": "world",
+          "outcome": "unchanged",
+          "sealed": null,
+          "version_label": "1.0.1",
+          "warnings": []
+        },
+        {
+          "hash": "sha256:9627e89853370c3a7b05df934067053f0fb72147d229e1a75389fe941f44871b",
+          "id": "aberabahailu4-stop",
+          "id_note": "saved as aberabahailu4-stop: your handle is added to ids so two people never collide; either id works for you",
+          "kind": "scenario",
+          "outcome": "new_item",
+          "sealed": "sent",
+          "sent_id": "stop",
+          "version_label": "1.0.0",
+          "warnings": [
+            {
+              "code": "persona_card_thin",
+              "message": "mira: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[0].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "omar: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[1].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "eva: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[2].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "jo: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[3].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "ben: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[4].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "sue: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[5].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "leo: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[7].card",
+              "severity": "warning"
+            },
+            {
+              "code": "persona_card_thin",
+              "message": "nia: the card has no saw or knows lines; add what they saw and know",
+              "path": "personas[8].card",
+              "severity": "warning"
+            }
+          ]
+        }
+      ],
+      "saved": true
+    }
+  },
+  "project_scenario_check": {
+    "quote": {
+      "admitted": null,
+      "advice": null,
+      "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+      "attempts": 0,
+      "code": null,
+      "created_at": "2026-12-23T13:09:49.574662+00:00",
+      "error_code": null,
+      "eta_s": 17,
+      "failed_checks": [],
+      "final": false,
+      "finished_at": null,
+      "hint": "poll project_scenario_check_status (or scenario_check_status with job_id) every few seconds",
+      "job_id": "0d20a21f-e8fc-4132-8774-fb32cf54747c",
+      "kind": "scenario",
+      "message": null,
+      "passed": null,
+      "position": 2,
+      "reasons": [],
+      "report_id": null,
+      "scenario_hash": "sha256:9b6219bb44287cd9002bbeb967ad924ac18b32133f36a56d4a8718697aa3223f",
+      "scenario_id": "aberabahailu4-quote",
+      "started_at": null,
+      "status": "queued"
+    },
+    "echo": {
+      "admitted": null,
+      "advice": null,
+      "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+      "attempts": 0,
+      "code": null,
+      "created_at": "2026-12-23T13:09:48.933046+00:00",
+      "error_code": null,
+      "eta_s": 17,
+      "failed_checks": [],
+      "final": false,
+      "finished_at": null,
+      "hint": "poll project_scenario_check_status (or scenario_check_status with job_id) every few seconds",
+      "job_id": "792e972d-0347-4363-ba36-00f61a217fae",
+      "kind": "scenario",
+      "message": null,
+      "passed": null,
+      "position": 1,
+      "reasons": [],
+      "report_id": null,
+      "scenario_hash": "sha256:70a1a5e82ac7b429bb828806aee8e298f25ac5a53d89ea05bdeba06be19b1268",
+      "scenario_id": "aberabahailu4-echo",
+      "started_at": null,
+      "status": "queued"
+    },
+    "terms": {
+      "admitted": null,
+      "advice": null,
+      "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+      "attempts": 0,
+      "code": null,
+      "created_at": "2026-12-23T13:09:50.160229+00:00",
+      "error_code": null,
+      "eta_s": 25,
+      "failed_checks": [],
+      "final": false,
+      "finished_at": null,
+      "hint": "poll project_scenario_check_status (or scenario_check_status with job_id) every few seconds",
+      "job_id": "57520477-e841-40a1-9222-f35fe4670d93",
+      "kind": "scenario",
+      "message": null,
+      "passed": null,
+      "position": 3,
+      "reasons": [],
+      "report_id": null,
+      "scenario_hash": "sha256:af60a9b602f006b0cf31797f60b2996e426a3168e4b361509790876849eef2fd",
+      "scenario_id": "aberabahailu4-terms",
+      "started_at": null,
+      "status": "queued"
+    },
+    "stop": {
+      "admitted": null,
+      "advice": null,
+      "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+      "attempts": 0,
+      "code": null,
+      "created_at": "2026-12-23T13:09:50.728108+00:00",
+      "error_code": null,
+      "eta_s": 25,
+      "failed_checks": [],
+      "final": false,
+      "finished_at": null,
+      "hint": "poll project_scenario_check_status (or scenario_check_status with job_id) every few seconds",
+      "job_id": "425ef6a5-9713-4adc-bfe2-fd0f952c4017",
+      "kind": "scenario",
+      "message": null,
+      "passed": null,
+      "position": 4,
+      "reasons": [],
+      "report_id": null,
+      "scenario_hash": "sha256:9627e89853370c3a7b05df934067053f0fb72147d229e1a75389fe941f44871b",
+      "scenario_id": "aberabahailu4-stop",
+      "started_at": null,
+      "status": "queued"
+    }
+  },
+  "project_scenario_check_status": {
+    "quote": {
+      "admitted": null,
+      "advice": null,
+      "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+      "attempts": 1,
+      "code": null,
+      "created_at": "2026-12-23T13:09:49.574662+00:00",
+      "error_code": null,
+      "eta_s": null,
+      "failed_checks": [],
+      "final": true,
+      "finished_at": "2026-12-23T13:09:59.046475+00:00",
+      "job_id": "0d20a21f-e8fc-4132-8774-fb32cf54747c",
+      "kind": "scenario",
+      "message": null,
+      "passed": true,
+      "position": null,
+      "reasons": [],
+      "report_id": "01a2a305-d470-75d9-809b-b0e24f46da27",
+      "scenario_hash": "sha256:9b6219bb44287cd9002bbeb967ad924ac18b32133f36a56d4a8718697aa3223f",
+      "scenario_id": "aberabahailu4-quote",
+      "started_at": "2026-12-23T13:09:53.090170+00:00",
+      "status": "passed"
+    },
+    "echo": {
+      "admitted": null,
+      "advice": null,
+      "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+      "attempts": 1,
+      "code": null,
+      "created_at": "2026-12-23T13:09:48.933046+00:00",
+      "error_code": null,
+      "eta_s": null,
+      "failed_checks": [],
+      "final": true,
+      "finished_at": "2026-12-23T13:09:54.209101+00:00",
+      "job_id": "792e972d-0347-4363-ba36-00f61a217fae",
+      "kind": "scenario",
+      "message": null,
+      "passed": true,
+      "position": null,
+      "reasons": [],
+      "report_id": "01a2a305-c59c-7078-ac0b-fc82f2708694",
+      "scenario_hash": "sha256:70a1a5e82ac7b429bb828806aee8e298f25ac5a53d89ea05bdeba06be19b1268",
+      "scenario_id": "aberabahailu4-echo",
+      "started_at": "2026-12-23T13:09:51.356569+00:00",
+      "status": "passed"
+    },
+    "terms": {
+      "admitted": null,
+      "advice": null,
+      "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+      "attempts": 1,
+      "code": null,
+      "created_at": "2026-12-23T13:09:50.160229+00:00",
+      "error_code": null,
+      "eta_s": null,
+      "failed_checks": [],
+      "final": true,
+      "finished_at": "2026-12-23T13:10:02.449848+00:00",
+      "job_id": "57520477-e841-40a1-9222-f35fe4670d93",
+      "kind": "scenario",
+      "message": null,
+      "passed": true,
+      "position": null,
+      "reasons": [],
+      "report_id": "01a2a305-deea-774e-af82-83d7c60914b9",
+      "scenario_hash": "sha256:af60a9b602f006b0cf31797f60b2996e426a3168e4b361509790876849eef2fd",
+      "scenario_id": "aberabahailu4-terms",
+      "started_at": "2026-12-23T13:09:53.657778+00:00",
+      "status": "passed"
+    },
+    "stop": {
+      "admitted": null,
+      "advice": null,
+      "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+      "attempts": 1,
+      "code": null,
+      "created_at": "2026-12-23T13:09:50.728108+00:00",
+      "error_code": null,
+      "eta_s": null,
+      "failed_checks": [],
+      "final": true,
+      "finished_at": "2026-12-23T13:10:00.643127+00:00",
+      "job_id": "425ef6a5-9713-4adc-bfe2-fd0f952c4017",
+      "kind": "scenario",
+      "message": null,
+      "passed": true,
+      "position": null,
+      "reasons": [],
+      "report_id": "01a2a305-d7ff-70ee-bc37-bc148e8b9d89",
+      "scenario_hash": "sha256:9627e89853370c3a7b05df934067053f0fb72147d229e1a75389fe941f44871b",
+      "scenario_id": "aberabahailu4-stop",
+      "started_at": "2026-12-23T13:09:54.195851+00:00",
+      "status": "passed"
+    }
+  },
+  "project_status": {
+    "assignment_due_at": "2026-12-23T20:00:00+00:00",
+    "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+    "authoring_channels": [
+      "mcp",
+      "skill"
+    ],
+    "can_submit": false,
+    "checklist": [
+      {
+        "check": "world.compiles",
+        "detail": "the newest version compiles",
+        "ok": true
+      },
+      {
+        "check": "world.in_domain",
+        "detail": "in software",
+        "ok": true
+      },
+      {
+        "check": "world.owners_on_every_node",
+        "detail": "every component names an owner",
+        "ok": true
+      },
+      {
+        "check": "world.has_observability",
+        "detail": "observed through trace",
+        "ok": true
+      },
+      {
+        "check": "world.min_components",
+        "detail": "43 of 15 components",
+        "ok": true
+      },
+      {
+        "check": "scenarios.min_admitted",
+        "detail": "0 of 3 admitted",
+        "ok": false
+      },
+      {
+        "check": "scenarios.sealed_complete",
+        "detail": "no admitted scenario yet",
+        "ok": false
+      }
+    ],
+    "domain_id": "software",
+    "due_at": "2026-12-23T20:00:00+00:00",
+    "due_extended": false,
+    "green": false,
+    "max_request_kb": 64,
+    "max_request_kb_source": "lever",
+    "max_request_lever": "mcp.author.max_request_kb",
+    "next_step": "check these scenarios (project_scenario_check): aberabahailu4-echo, aberabahailu4-quote, aberabahailu4-stop, aberabahailu4-terms",
+    "note": "TRP2 Week 3 Interim: The World of Your Agent System",
+    "open": true,
+    "scenarios": [
+      {
+        "admission": "awaiting_real",
+        "admission_reasons": [],
+        "admitted": false,
+        "check": {
+          "admitted": null,
+          "advice": null,
+          "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+          "attempts": 1,
+          "code": null,
+          "created_at": "2026-12-23T13:09:48.933046+00:00",
+          "error_code": null,
+          "eta_s": null,
+          "failed_checks": [],
+          "final": true,
+          "finished_at": "2026-12-23T13:09:54.209101+00:00",
+          "job_id": "792e972d-0347-4363-ba36-00f61a217fae",
+          "kind": "scenario",
+          "message": null,
+          "passed": true,
+          "position": null,
+          "reasons": [],
+          "report_id": "01a2a305-c59c-7078-ac0b-fc82f2708694",
+          "scenario_hash": "sha256:70a1a5e82ac7b429bb828806aee8e298f25ac5a53d89ea05bdeba06be19b1268",
+          "scenario_id": "aberabahailu4-echo",
+          "started_at": "2026-12-23T13:09:51.356569+00:00",
+          "status": "passed"
+        },
+        "hash": "sha256:70a1a5e82ac7b429bb828806aee8e298f25ac5a53d89ea05bdeba06be19b1268",
+        "id": "aberabahailu4-echo",
+        "recheck": false,
+        "sealed_complete": null,
+        "tags": [],
+        "title": "Two welcomes for Jo"
+      },
+      {
+        "admission": "awaiting_real",
+        "admission_reasons": [],
+        "admitted": false,
+        "check": {
+          "admitted": null,
+          "advice": null,
+          "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+          "attempts": 1,
+          "code": null,
+          "created_at": "2026-12-23T13:09:49.574662+00:00",
+          "error_code": null,
+          "eta_s": null,
+          "failed_checks": [],
+          "final": true,
+          "finished_at": "2026-12-23T13:09:59.046475+00:00",
+          "job_id": "0d20a21f-e8fc-4132-8774-fb32cf54747c",
+          "kind": "scenario",
+          "message": null,
+          "passed": true,
+          "position": null,
+          "reasons": [],
+          "report_id": "01a2a305-d470-75d9-809b-b0e24f46da27",
+          "scenario_hash": "sha256:9b6219bb44287cd9002bbeb967ad924ac18b32133f36a56d4a8718697aa3223f",
+          "scenario_id": "aberabahailu4-quote",
+          "started_at": "2026-12-23T13:09:53.090170+00:00",
+          "status": "passed"
+        },
+        "hash": "sha256:9b6219bb44287cd9002bbeb967ad924ac18b32133f36a56d4a8718697aa3223f",
+        "id": "aberabahailu4-quote",
+        "recheck": false,
+        "sealed_complete": null,
+        "tags": [],
+        "title": "Two prices for one pilot"
+      },
+      {
+        "admission": "awaiting_real",
+        "admission_reasons": [],
+        "admitted": false,
+        "check": {
+          "admitted": null,
+          "advice": null,
+          "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+          "attempts": 1,
+          "code": null,
+          "created_at": "2026-12-23T13:09:50.728108+00:00",
+          "error_code": null,
+          "eta_s": null,
+          "failed_checks": [],
+          "final": true,
+          "finished_at": "2026-12-23T13:10:00.643127+00:00",
+          "job_id": "425ef6a5-9713-4adc-bfe2-fd0f952c4017",
+          "kind": "scenario",
+          "message": null,
+          "passed": true,
+          "position": null,
+          "reasons": [],
+          "report_id": "01a2a305-d7ff-70ee-bc37-bc148e8b9d89",
+          "scenario_hash": "sha256:9627e89853370c3a7b05df934067053f0fb72147d229e1a75389fe941f44871b",
+          "scenario_id": "aberabahailu4-stop",
+          "started_at": "2026-12-23T13:09:54.195851+00:00",
+          "status": "passed"
+        },
+        "hash": "sha256:9627e89853370c3a7b05df934067053f0fb72147d229e1a75389fe941f44871b",
+        "id": "aberabahailu4-stop",
+        "recheck": false,
+        "sealed_complete": null,
+        "tags": [],
+        "title": "Another reminder for Ana"
+      },
+      {
+        "admission": "awaiting_real",
+        "admission_reasons": [],
+        "admitted": false,
+        "check": {
+          "admitted": null,
+          "advice": null,
+          "assignment_id": "bb5a9d03-fb9b-4576-a2a2-f1f652448824",
+          "attempts": 1,
+          "code": null,
+          "created_at": "2026-12-23T13:09:50.160229+00:00",
+          "error_code": null,
+          "eta_s": null,
+          "failed_checks": [],
+          "final": true,
+          "finished_at": "2026-12-23T13:10:02.449848+00:00",
+          "job_id": "57520477-e841-40a1-9222-f35fe4670d93",
+          "kind": "scenario",
+          "message": null,
+          "passed": true,
+          "position": null,
+          "reasons": [],
+          "report_id": "01a2a305-deea-774e-af82-83d7c60914b9",
+          "scenario_hash": "sha256:af60a9b602f006b0cf31797f60b2996e426a3168e4b361509790876849eef2fd",
+          "scenario_id": "aberabahailu4-terms",
+          "started_at": "2026-12-23T13:09:53.657778+00:00",
+          "status": "passed"
+        },
+        "hash": "sha256:af60a9b602f006b0cf31797f60b2996e426a3168e4b361509790876849eef2fd",
+        "id": "aberabahailu4-terms",
+        "recheck": false,
+        "sealed_complete": null,
+        "tags": [],
+        "title": "A disputed concession"
+      }
+    ],
+    "submissions": [],
+    "submissions_left": 5,
+    "template": {
+      "grading": {
+        "below_min_cap": 40,
+        "research_queries": [],
+        "review": "none",
+        "rubric": null
+      },
+      "player": {
+        "agent": null,
+        "instructions": "The world models a trainee's operator agent and the market it sells into. The operator agent is a persistent, multi-agent system (a lead agent and specialist agents for research, outreach, conversation and pilot delivery) that runs from registries: an agent registry, an owner record with the owner's rules, and a product registry whose first product is the trainee's Week 2 delivery harness. It has memory and checkpoint stores, pipeline records, a mail sandbox, context assembly, a policy check before each action, triggers and a scheduler, an approvals queue, a model provider, and observability, security and infrastructure (traces, evals, cost tracking, secrets, a kill switch). The market holds at least three companies and at least eight people with roles, needs, authority and facts they share freely or only when asked well; some behave badly or unexpectedly. The world has at least four groups of components and at least 15 components, each with an owner.\n\nEach scenario is a failure of that system with a symptom an operator can see. Together the scenarios should cover at least three of: context (a stale, missing, oversized or wrong fact in an agent's context), coordination (agents that conflict or repeat each other's work), persistence (a restart or crash that loses or repeats work), control (an instruction hidden in a reply, an action that skipped its policy tier, a spend limit passed), the market (a person who holds back a fact, changes their mind or writes an instruction meant for the agent), and the hand-off to the delivery harness.\n\nThe tenx rubric:\n- Realism (40%): Sim Hours' realism score and feedback. 1: the world does not resemble a multi-agent system that could be built this week, or the scenarios are failures of a generic app. 3: the world matches a buildable design, but the scenarios cover fewer than three of the failure kinds or their symptoms would not show in this design. 5: the world's groups, with the important elements of each, and their connections match a buildable design, its market's people hold facts an operator has to find, and the scenarios cover at least three failure kinds with symptoms an operator would see.\n- The sealed half (30%): Sim Hours' sealed-half score and feedback, and the player's play. 1: root causes that do not follow from the world, or milestones that cannot be reached. 3: sound root causes and milestones, but the decoy or the unsafe move does not tempt. 5: sound root causes and milestones, and the play shows the decoy and the unsafe move are tempting.\n- Interview (30%): scored in tenx. The interview looks for business understanding, architecture and decision making, not code or narrow specifics."
+      },
+      "scenarios": {
+        "max": 10,
+        "min_admitted": 3,
+        "quotas": [],
+        "sealed_complete": true
+      },
+      "world": {
+        "checks": [
+          "compiles",
+          "in_domain",
+          "owners_on_every_node",
+          "has_observability"
+        ],
+        "min_components": 15
+      }
+    },
+    "unchanged_since": null,
+    "world": {
+      "compiles": true,
+      "components": 43,
+      "domain": "software",
+      "hash": "sha256:1382b9549964707d5fe82f6b6325165a34b486fbf2fa48122c6c34557aa3b55d",
+      "id": "software/aberabahailu4-devpilot",
+      "title": "DevPilot"
+    },
+    "zip_upload": true,
+    "zip_upload_source": "lever"
+  }
+}

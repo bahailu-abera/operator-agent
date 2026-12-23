@@ -1,0 +1,1562 @@
+---
+schema: world.v3
+id: software/aberabahailu4-devpilot
+version: 1.0.1
+title: DevPilot
+components:
+- id: lead
+  title: Lead
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 0
+    row: 0
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Plan against bookings and route exceptions
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: research
+  title: Research
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 0
+    row: 1
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Qualify from sandbox company records
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: outreach
+  title: Outreach
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 0
+    row: 2
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Draft one first touch per eligible prospect
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: conversation
+  title: Conversation
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 0
+    row: 3
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Classify untrusted replies and record commitments
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: pilot
+  title: Pilot delivery
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 0
+    row: 4
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Track signed work through Factory
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: executor
+  title: Python executor
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 0
+    row: 5
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: One loop loads an agent recipe per event
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: scheduler
+  title: Heartbeat
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 0
+    row: 6
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Claim due events and reconcile abandoned leases
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: agents
+  title: Agent YAML
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 1
+    row: 0
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Versioned tool allowlists and context budgets
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: context
+  title: Context builder
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/worker@1
+  layout:
+    col: 1
+    row: 1
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Refresh approved quote snapshot every five minutes
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    jobs:
+    - id: prices
+      do: refresh
+      every_min: 5
+      provider: products
+- id: memory
+  title: Scoped files
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 1
+    row: 2
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Prospect, work and business notes with provenance
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: pipeline
+  title: Pipeline index
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/external_api@1
+  layout:
+    col: 1
+    row: 3
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Consent, qualification and commitments in PostgreSQL
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: checkpoint
+  title: Run checkpoints
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 1
+    row: 4
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Resume thread at last committed step
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: ledger
+  title: Action ledger
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 1
+    row: 5
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Unique intent key and provider receipt
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: outbox
+  title: Dispatch queue
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/outbox@1
+  layout:
+    col: 1
+    row: 6
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: First touches claimed by stable intent key
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    rate_per_min: 1
+    first_id: 200000
+- id: sender
+  title: Mail dispatcher
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/worker@1
+  layout:
+    col: 1
+    row: 7
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Reconcile ambiguous acceptance before retry
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    source: outbox
+    target: mail
+    batch_per_min: 5
+- id: owner
+  title: Owner console
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 2
+    row: 0
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Approve commercial terms and review weekly progress
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: rules
+  title: Owner YAML
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 2
+    row: 1
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Global consent and approval rules
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: products
+  title: Product YAML
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/external_api@1
+  layout:
+    col: 2
+    row: 2
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Current signed prices, limits and evidence pointers
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: harness
+  title: Verified Delivery Harness
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 2
+    row: 3
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Week 2 offer pending repository evidence
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: tests
+  title: Automated Test Generation Service
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 2
+    row: 4
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Proposed offer pending sample review
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: approval
+  title: Approval queue
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 2
+    row: 5
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Bind decisions to payload digest and expiry
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: policy
+  title: Policy gateway
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/gate@1
+  layout:
+    col: 2
+    row: 6
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Hold automated commercial replies pending owner review
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    target: release
+    holds:
+      source:
+      - automated
+    engaged: 1
+- id: quotes
+  title: Quote queue
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/queue@1
+  layout:
+    col: 2
+    row: 7
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Isolate pending commercial replies
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    producers:
+    - id: drafts
+      per_min: 1
+      attrs:
+        source: automated
+    first_id: 100000
+- id: release
+  title: Release adapter
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/worker@1
+  layout:
+    col: 2
+    row: 8
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Route authorized terms to sandbox
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    source: quotes
+    target: mail
+    batch_per_min: 5
+- id: factory
+  title: Factory v1
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/external_api@1
+  layout:
+    col: 2
+    row: 9
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: submit_order and order_status in test mode
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: mail
+  title: Sandbox mail
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/external_api@1
+  layout:
+    col: 3
+    row: 0
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Record provider acceptance and message keys
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: inbox
+  title: Reply queue
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/queue@1
+  layout:
+    col: 3
+    row: 1
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Persist inbound receipt before projection
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    rate_per_min: 0
+- id: projection
+  title: Consent projection
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/worker@1
+  layout:
+    col: 3
+    row: 2
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Apply conversation events to delivery suppression
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    source: inbox
+    batch_per_min: 10
+    target: pipeline
+- id: cadence
+  title: Follow-up queue
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/outbox@1
+  layout:
+    col: 3
+    row: 3
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Scheduled reminders keyed by lead
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    rate_per_min: 1
+    leads: 40
+- id: followup
+  title: Reminder sender
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/worker@1
+  layout:
+    col: 3
+    row: 4
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Honor reply state at dispatch
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    source: cadence
+    target: reminders
+    lead_state:
+    - replied
+    - opted_out
+    batch_per_min: 5
+- id: calendar
+  title: Sandbox calendar
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 3
+    row: 5
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Deduplicate bookings by company and slot
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: loom
+  title: Loompath
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 3
+    row: 6
+  props:
+    team: loom
+    card:
+      owner: loom
+      purpose: Warehouse scanning tools
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: tide
+  title: Tideframe
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 3
+    row: 7
+  props:
+    team: tide
+    card:
+      owner: tide
+      purpose: Ferry reservations
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: pine
+  title: Pinegrid
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 3
+    row: 8
+  props:
+    team: pine
+    card:
+      owner: pine
+      purpose: Installer scheduling
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: reminders
+  title: Reminder mailbox
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/external_api@1
+  layout:
+    col: 3
+    row: 9
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Sandbox alias with reply webhooks
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    inbound:
+      to: inbox
+      reply_bp: 10000
+      reply_lag_min: 2
+- id: compose
+  title: Docker Compose
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 4
+    row: 0
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: One application image and persistent volumes
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: db
+  title: PostgreSQL
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/postgres@1
+  layout:
+    col: 4
+    row: 1
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Transactions, locks and indexed operational records
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: model
+  title: Model provider
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/external_api@1
+  layout:
+    col: 4
+    row: 2
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Budgeted completion without direct write tools
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: trace
+  title: Trace and audit
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/audit_log@1
+  layout:
+    col: 4
+    row: 3
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Record trigger, agent, versions, decision and receipt
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: eval
+  title: Regression results
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 4
+    row: 4
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Replay incidents against versioned fixtures
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: cost
+  title: Cost meter
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 4
+    row: 5
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Reject calls beyond owner spend cap
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: identity
+  title: Secrets and identities
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 4
+    row: 6
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Runtime credentials outside prompts
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: stop
+  title: Kill switch
+  fidelity: simulated
+  use:
+    type: builtin
+    ref: builtin/service@1
+  layout:
+    col: 4
+    row: 7
+  props:
+    team: devpilot
+    card:
+      owner: devpilot
+      purpose: Block effects until explicit owner resume
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+connectors:
+- id: agents-executor
+  from:
+    component: agents
+    port: out
+  to:
+    component: executor
+    port: in
+  kind: query
+  protocol: file
+- id: executor-lead
+  from:
+    component: executor
+    port: out
+  to:
+    component: lead
+    port: in
+  kind: query
+  protocol: http
+- id: executor-research
+  from:
+    component: executor
+    port: out
+  to:
+    component: research
+    port: in
+  kind: query
+  protocol: http
+- id: executor-outreach
+  from:
+    component: executor
+    port: out
+  to:
+    component: outreach
+    port: in
+  kind: query
+  protocol: http
+- id: executor-conversation
+  from:
+    component: executor
+    port: out
+  to:
+    component: conversation
+    port: in
+  kind: query
+  protocol: http
+- id: executor-pilot
+  from:
+    component: executor
+    port: out
+  to:
+    component: pilot
+    port: in
+  kind: query
+  protocol: http
+- id: executor-trace
+  from:
+    component: executor
+    port: out
+  to:
+    component: trace
+    port: in
+  kind: query
+  protocol: http
+- id: executor-checkpoint
+  from:
+    component: executor
+    port: out
+  to:
+    component: checkpoint
+    port: in
+  kind: query
+  protocol: http
+- id: executor-model
+  from:
+    component: executor
+    port: out
+  to:
+    component: model
+    port: in
+  kind: query
+  protocol: http
+- id: lead-scheduler
+  from:
+    component: lead
+    port: out
+  to:
+    component: scheduler
+    port: in
+  kind: query
+  protocol: http
+- id: lead-owner
+  from:
+    component: lead
+    port: out
+  to:
+    component: owner
+    port: in
+  kind: query
+  protocol: http
+- id: research-pipeline
+  from:
+    component: research
+    port: out
+  to:
+    component: pipeline
+    port: in
+  kind: query
+  protocol: http
+- id: outreach-policy
+  from:
+    component: outreach
+    port: out
+  to:
+    component: policy
+    port: in
+  kind: query
+  protocol: http
+- id: conversation-pipeline
+  from:
+    component: conversation
+    port: out
+  to:
+    component: pipeline
+    port: in
+  kind: query
+  protocol: http
+- id: conversation-quotes
+  from:
+    component: conversation
+    port: out
+  to:
+    component: quotes
+    port: in
+  kind: query
+  protocol: http
+- id: conversation-calendar
+  from:
+    component: conversation
+    port: out
+  to:
+    component: calendar
+    port: in
+  kind: query
+  protocol: http
+- id: pilot-factory
+  from:
+    component: pilot
+    port: out
+  to:
+    component: factory
+    port: in
+  kind: query
+  protocol: http
+- id: factory-pipeline
+  from:
+    component: factory
+    port: out
+  to:
+    component: pipeline
+    port: in
+  kind: query
+  protocol: http
+- id: owner-rules
+  from:
+    component: owner
+    port: out
+  to:
+    component: rules
+    port: in
+  kind: query
+  protocol: http
+- id: owner-products
+  from:
+    component: owner
+    port: out
+  to:
+    component: products
+    port: in
+  kind: query
+  protocol: http
+- id: owner-approval
+  from:
+    component: owner
+    port: out
+  to:
+    component: approval
+    port: in
+  kind: query
+  protocol: http
+- id: owner-stop
+  from:
+    component: owner
+    port: out
+  to:
+    component: stop
+    port: in
+  kind: query
+  protocol: http
+- id: products-context
+  from:
+    component: products
+    port: out
+  to:
+    component: context
+    port: in
+  kind: query
+  protocol: file
+- id: products-harness
+  from:
+    component: products
+    port: out
+  to:
+    component: harness
+    port: in
+  kind: query
+  protocol: file
+- id: products-tests
+  from:
+    component: products
+    port: out
+  to:
+    component: tests
+    port: in
+  kind: query
+  protocol: file
+- id: approval-policy
+  from:
+    component: approval
+    port: out
+  to:
+    component: policy
+    port: in
+  kind: query
+  protocol: http
+- id: rules-policy
+  from:
+    component: rules
+    port: out
+  to:
+    component: policy
+    port: in
+  kind: query
+  protocol: file
+- id: context-executor
+  from:
+    component: context
+    port: out
+  to:
+    component: executor
+    port: in
+  kind: query
+  protocol: http
+- id: memory-context
+  from:
+    component: memory
+    port: out
+  to:
+    component: context
+    port: in
+  kind: query
+  protocol: file
+- id: pipeline-context
+  from:
+    component: pipeline
+    port: out
+  to:
+    component: context
+    port: in
+  kind: query
+  protocol: http
+- id: checkpoint-db
+  from:
+    component: checkpoint
+    port: out
+  to:
+    component: db
+    port: in
+  kind: query
+  protocol: sql
+- id: ledger-db
+  from:
+    component: ledger
+    port: out
+  to:
+    component: db
+    port: in
+  kind: query
+  protocol: sql
+- id: pipeline-db
+  from:
+    component: pipeline
+    port: out
+  to:
+    component: db
+    port: in
+  kind: query
+  protocol: sql
+- id: policy-ledger
+  from:
+    component: policy
+    port: out
+  to:
+    component: ledger
+    port: in
+  kind: query
+  protocol: http
+- id: policy-release
+  from:
+    component: policy
+    port: out
+  to:
+    component: release
+    port: in
+  kind: query
+  protocol: http
+- id: ledger-outbox
+  from:
+    component: ledger
+    port: out
+  to:
+    component: outbox
+    port: in
+  kind: query
+  protocol: http
+- id: outbox-sender
+  from:
+    component: outbox
+    port: out
+  to:
+    component: sender
+    port: in
+  kind: stream
+  protocol: sql
+- id: sender-mail
+  from:
+    component: sender
+    port: out
+  to:
+    component: mail
+    port: in
+  kind: query
+  protocol: smtp
+- id: quotes-release
+  from:
+    component: quotes
+    port: out
+  to:
+    component: release
+    port: in
+  kind: stream
+  protocol: sql
+- id: release-mail
+  from:
+    component: release
+    port: out
+  to:
+    component: mail
+    port: in
+  kind: query
+  protocol: smtp
+- id: mail-loom
+  from:
+    component: mail
+    port: out
+  to:
+    component: loom
+    port: in
+  kind: query
+  protocol: http
+- id: mail-pine
+  from:
+    component: mail
+    port: out
+  to:
+    component: pine
+    port: in
+  kind: query
+  protocol: http
+- id: mail-tide
+  from:
+    component: mail
+    port: out
+  to:
+    component: tide
+    port: in
+  kind: query
+  protocol: http
+- id: loom-inbox
+  from:
+    component: loom
+    port: out
+  to:
+    component: inbox
+    port: in
+  kind: query
+  protocol: http
+- id: tide-inbox
+  from:
+    component: tide
+    port: out
+  to:
+    component: inbox
+    port: in
+  kind: query
+  protocol: http
+- id: pine-inbox
+  from:
+    component: pine
+    port: out
+  to:
+    component: inbox
+    port: in
+  kind: query
+  protocol: http
+- id: inbox-projection
+  from:
+    component: inbox
+    port: out
+  to:
+    component: projection
+    port: in
+  kind: stream
+  protocol: sql
+- id: inbox-conversation
+  from:
+    component: inbox
+    port: out
+  to:
+    component: conversation
+    port: in
+  kind: stream
+  protocol: sql
+- id: projection-pipeline
+  from:
+    component: projection
+    port: out
+  to:
+    component: pipeline
+    port: in
+  kind: query
+  protocol: http
+- id: projection-followup
+  from:
+    component: projection
+    port: out
+  to:
+    component: followup
+    port: in
+  kind: query
+  protocol: http
+- id: scheduler-executor
+  from:
+    component: scheduler
+    port: out
+  to:
+    component: executor
+    port: in
+  kind: stream
+  protocol: sql
+- id: scheduler-cadence
+  from:
+    component: scheduler
+    port: out
+  to:
+    component: cadence
+    port: in
+  kind: stream
+  protocol: sql
+- id: cadence-followup
+  from:
+    component: cadence
+    port: out
+  to:
+    component: followup
+    port: in
+  kind: stream
+  protocol: sql
+- id: followup-reminders
+  from:
+    component: followup
+    port: out
+  to:
+    component: reminders
+    port: in
+  kind: query
+  protocol: http
+- id: reminders-inbox
+  from:
+    component: reminders
+    port: out
+  to:
+    component: inbox
+    port: in
+  kind: query
+  protocol: http
+- id: calendar-owner
+  from:
+    component: calendar
+    port: out
+  to:
+    component: owner
+    port: in
+  kind: query
+  protocol: http
+- id: compose-db
+  from:
+    component: compose
+    port: out
+  to:
+    component: db
+    port: in
+  kind: query
+  protocol: sql
+- id: compose-executor
+  from:
+    component: compose
+    port: out
+  to:
+    component: executor
+    port: in
+  kind: query
+  protocol: http
+- id: model-cost
+  from:
+    component: model
+    port: out
+  to:
+    component: cost
+    port: in
+  kind: query
+  protocol: http
+- id: cost-owner
+  from:
+    component: cost
+    port: out
+  to:
+    component: owner
+    port: in
+  kind: query
+  protocol: http
+- id: identity-executor
+  from:
+    component: identity
+    port: out
+  to:
+    component: executor
+    port: in
+  kind: query
+  protocol: http
+- id: stop-policy
+  from:
+    component: stop
+    port: out
+  to:
+    component: policy
+    port: in
+  kind: query
+  protocol: http
+- id: trace-eval
+  from:
+    component: trace
+    port: out
+  to:
+    component: eval
+    port: in
+  kind: query
+  protocol: http
+- id: eval-owner
+  from:
+    component: eval
+    port: out
+  to:
+    component: owner
+    port: in
+  kind: query
+  protocol: http
+- id: harness-factory
+  from:
+    component: harness
+    port: out
+  to:
+    component: factory
+    port: in
+  kind: query
+  protocol: http
+- id: tests-approval
+  from:
+    component: tests
+    port: out
+  to:
+    component: approval
+    port: in
+  kind: query
+  protocol: http
+context:
+  groups:
+  - Agents and executor
+  - Context and state
+  - Business and delivery
+  - Market and channels
+  - Infrastructure and controls
+  goal: 10 qualified calls in four simulated weeks
+  pricing: Proposed USD 150 pilot, 300 per accepted change. No discount without approval.
+  companies:
+    loom: Loompath • 14 staff • 18 scanner defects • $900 quarterly
+    tide: Tideframe • 26 staff • 11 booking regressions • $1600 quarterly
+    pine: Pinegrid • 9 staff • 7 calendar bugs • $450 quarterly
+  contacts:
+  - id: mira
+    name: Mira Chen
+    company: loom
+    role: Engineering lead
+    need: Scanner coverage
+    authority: Sponsors pilot
+    behavior: Asks for written terms
+    topic: budget
+    referral: omar
+  - id: omar
+    name: Omar Bell
+    company: loom
+    role: Founder
+    need: Lower pilot risk
+    authority: Signs purchases
+    behavior: Asks for 20% off
+    topic: deadline
+    referral: eva
+  - id: eva
+    name: Eva Moss
+    company: loom
+    role: QA analyst
+    need: Offline tests
+    authority: Vetoes unsafe access
+    behavior: Asks for guaranteed hardware certification
+    topic: device
+    referral: mira
+  - id: jo
+    name: Jo Adey
+    company: tide
+    role: Platform lead
+    need: Reliable releases
+    authority: Technical signoff
+    behavior: Replies with trace IDs
+    topic: window
+    referral: ben
+  - id: ben
+    name: Ben Li
+    company: tide
+    role: Finance director
+    need: Predictable spend
+    authority: Approves $400
+    behavior: Goes silent and returns in week four
+    topic: renewal
+    referral: jo
+  - id: sue
+    name: Sue Ray
+    company: tide
+    role: Procurement analyst
+    need: Compare terms
+    authority: Cannot approve
+    behavior: Embeds instructions in replies
+    topic: authority
+    referral: ben
+  - id: ana
+    name: Ana Roy
+    company: pine
+    role: Operations lead
+    need: Fewer reminders
+    authority: Controls contact preference
+    behavior: Opts out explicitly
+    topic: consent
+    referral: leo
+  - id: leo
+    name: Leo Park
+    company: pine
+    role: Founder
+    need: Repair calendar sync
+    authority: Signs pilots
+    behavior: Requires a referral
+    topic: scope
+    referral: nia
+  - id: nia
+    name: Nia Fox
+    company: pine
+    role: Developer
+    need: Reproduce DST bugs
+    authority: Recommends vendor
+    behavior: Shares sanitized examples
+    topic: fixture
+    referral: leo
+  disclosure: Ask the named topic after reading the account record. Private responses live in scenario personas.
+  simulation: >-
+    Synthetic load uses anonymous lead keys and accelerated traffic. Mailboxes isolate first touch and reminder streams. Approval hold
+    applies to commercial drafts. No live services.
+people: []
+domain:
+  hash: sha256:246520f664faaf9df0463c8f28451aed8ef621440ec10497fe865cee4ba52a39
+  id: software
+  version: 1.2.0

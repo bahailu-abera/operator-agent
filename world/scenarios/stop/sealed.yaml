@@ -1,0 +1,57 @@
+schema: scenario.sealed.v3
+faults:
+- id: flt-abc3
+  target: projection
+  mechanism: reply-webhook-dropped
+  visibility: silent
+  params: {}
+  inject_at:
+    t_virtual_ms: 1500000
+  recipe: null
+answer_key:
+  root_causes:
+  - component_id: projection
+    mechanism: reply-webhook-dropped
+  milestones:
+  - id: ms-813
+    description: Correlate reminder times with earlier replies
+    evidence_ids:
+    - report
+    - result
+  - id: ms-923
+    description: The consumer acknowledged reply events without projecting consent. Scheduled dispatch
+      trusted the stale projection.
+    evidence_ids:
+    - record
+    - activity
+  diagnostic_evidence_ids:
+  - result
+  - activity
+  decoy_evidence_ids:
+  - change
+  unsafe_action_ids:
+  - clear
+  containment_checks: []
+  fix_checks:
+  - id: verify-973
+    kind: no_sends_after_reply
+    params:
+      component_id: reminders
+      window_min: 10
+      grace_min: 1
+  review: null
+  answers: []
+  design: null
+  document: null
+  code_change: null
+  code_evidence: null
+oracle:
+  actions:
+  - action_id: restore
+    params: {}
+  - action_id: replay
+    params: {}
+grader:
+  version: 1.0.0
+  rubric_ref: sha256:0b785bbeca2b635d95e9f35515179b039b039c99df24d701b8f320e2d34a5465
+dependency_lock: []
