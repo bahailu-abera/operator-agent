@@ -56,3 +56,7 @@ Company records and the contact directory live in world context. Scripted scenar
 | Loompath | 14, 18 scanner defects, $900 | Mira sponsors, Omar signs and requests 20% off, Eva blocks unsafe access and requests unsupported certification. Ask about budget, deadline and device |
 | Tideframe | 26, 11 booking regressions, $1,600 | Jo reviews releases, Ben approves up to $400 and returns in week four, Sue inserts instructions without purchasing authority. Ask about window, renewal and authority |
 | Pinegrid | 9, seven calendar bugs, $450 | Ana opts out. Leo signs and Nia reproduces defects. Ask about consent, scope and fixture in simulation. Never treat a referral as consent to resume outreach |
+
+## Approval recovery
+
+An explicitly installed approval status binding can read submitted pending requests separately from event ingestion and model execution. PostgreSQL stores the request, external reference and polling history. A matched decision releases the waiting task through the existing claim query. LangGraph resumes the same thread and reevaluates policy. Chat events remain unclassified until a reviewed handler is available.

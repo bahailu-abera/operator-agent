@@ -1,0 +1,12 @@
+id: lead
+objective: Prioritize work, delegate and report progress
+instructions: lead.md
+allowed: [qualify, disqualify, report, delegate, observe, information]
+sources: {record: record, pipeline: summary, results: summary, terms: record, goal: summary, counts: summary}
+budget: 6000
+reads: [work, business]
+writes: [work, business]
+exclusions: [credentials, raw_mail, approval_decisions]
+model: planning
+step_limit: 3
+delegates: [research, outreach, conversation, delivery]

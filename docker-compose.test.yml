@@ -1,0 +1,42 @@
+# Always combine with docker-compose.yml under a separate Compose project.
+services:
+  db:
+    environment:
+      POSTGRES_DB: devpilot_test
+      POSTGRES_PASSWORD: isolated-test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devpilot -d devpilot_test"]
+  operator:
+    environment:
+      DATABASE_URL: postgresql://devpilot:isolated-test@db:5432/devpilot_test
+      WORLD_HOSTS: ""
+      PUBLIC_ENDPOINT: "false"
+      TOKEN_KEY: ""
+      WEBHOOK_SECRET: ""
+      GEMINI_API_KEY: ""
+      GEMINI_PRIMARY_MODEL: ""
+      GEMINI_SECONDARY_MODEL: ""
+      OPENROUTER_API_KEY: ""
+      OPENROUTER_MODEL: ""
+      GROQ_API_KEY: ""
+      GROQ_MODEL: ""
+      GROQ_FAST_MODEL: ""
+      XAI_API_KEY: ""
+      XAI_MODEL: ""
+      LLM_PAID_MODELS_JSON: ""
+      LLM_PAID_TUTOR_KEY: ""
+      LLM_MAX_TOTAL_ATTEMPTS: ""
+      LLM_ATTEMPTS_PER_MODEL: ""
+      LLM_REQUEST_TIMEOUT: ""
+      LLM_TOTAL_TIMEOUT: ""
+      LLM_COOLDOWN_SECONDS: ""
+      LLM_REQUEST_TOKENS: ""
+      LLM_REQUEST_MICROS: ""
+      LLM_TASK_MICROS: ""
+      LLM_SESSION_MICROS: ""
+      MODEL_MODE: fake
+      TRANSPORT: http
+      DEBUG_RELAY: "false"
+      LOG_LEVEL: INFO
+      WEEK3_RELAY_KEY: ""
+    command: ["pytest", "-q"]

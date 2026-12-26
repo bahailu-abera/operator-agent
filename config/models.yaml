@@ -1,0 +1,64 @@
+router:
+  max_total_attempts: 4
+  max_attempts_per_model: 2
+  request_timeout_seconds: 9
+  total_timeout_seconds: 25
+  request_tokens: 48000
+  request_micros: null
+  task_micros: null
+  session_micros: null
+  agent_daily_micros: {}
+  retry: {initial_delay_seconds: 1, multiplier: 2, max_delay_seconds: 15, jitter: true}
+  cooldown: {rate_limit_seconds: 60, transient_failure_seconds: 30, failure_threshold: 3}
+deployments:
+  gemini_primary:
+    model: ${GEMINI_PRIMARY_MODEL}
+    api_key_env: GEMINI_API_KEY
+    api_base: https://generativelanguage.googleapis.com/v1beta
+    temperature: null
+    max_output_tokens: 2048
+    structured_output: true
+  gemini_secondary:
+    model: ${GEMINI_SECONDARY_MODEL}
+    api_key_env: GEMINI_API_KEY
+    api_base: https://generativelanguage.googleapis.com/v1beta
+    temperature: null
+    max_output_tokens: 2048
+    structured_output: true
+  openrouter_fallback:
+    model: ${OPENROUTER_MODEL}
+    api_key_env: OPENROUTER_API_KEY
+    api_base: https://openrouter.ai/api/v1
+    max_output_tokens: 2048
+    structured_output: true
+  groq:
+    model: ${GROQ_MODEL}
+    api_key_env: GROQ_API_KEY
+    api_base: https://api.groq.com/openai/v1
+    reasoning_effort: low
+    structured_output: false
+  groq_fast:
+    model: ${GROQ_FAST_MODEL}
+    api_key_env: GROQ_API_KEY
+    api_base: https://api.groq.com/openai/v1
+    reasoning_effort: low
+    structured_output: false
+  xai:
+    model: ${XAI_MODEL}
+    api_key_env: XAI_API_KEY
+    api_base: https://api.x.ai/v1
+    temperature: null
+    structured_output: false
+groups:
+  reasoning:
+    deployments: [groq_fast, gemini_secondary, "tutor:economy", "tutor:premium", openrouter_fallback]
+  fast:
+    deployments: [groq_fast, gemini_secondary, "tutor:*"]
+  general:
+    deployments: [groq_fast, gemini_secondary, "tutor:economy", "tutor:premium", openrouter_fallback]
+  research:
+    deployments: [groq_fast, gemini_secondary, "tutor:economy", openrouter_fallback]
+  planning:
+    deployments: [groq_fast, groq, gemini_secondary, "tutor:economy", openrouter_fallback]
+  outreach:
+    deployments: [groq_fast, gemini_secondary, groq, "tutor:economy", openrouter_fallback]

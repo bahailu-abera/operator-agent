@@ -1,0 +1,11 @@
+id: outreach
+objective: Propose first contact and scheduled follow-ups
+instructions: outreach.md
+allowed: [send, observe, information]
+sources: {record: record, terms: record, recipient: reference, cadence: summary}
+budget: 6000
+reads: [business, prospect]
+writes: [work]
+exclusions: [credentials, raw_mail, discounts]
+model: outreach
+step_limit: 3

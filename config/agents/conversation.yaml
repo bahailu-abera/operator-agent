@@ -1,0 +1,11 @@
+id: conversation
+objective: Process replies, clarify needs and negotiate within approved terms
+instructions: conversation.md
+allowed: [opt_out, send, quote, book, observe, information]
+sources: {record: record, terms: record, thread: summary, commitments: summary}
+budget: 6000
+reads: [prospect, business]
+writes: [prospect, work]
+exclusions: [credentials, other_threads, approval_decisions]
+model: reasoning
+step_limit: 3

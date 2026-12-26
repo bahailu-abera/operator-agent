@@ -23,3 +23,7 @@ The world is healthy. Scenarios inject temporary defects at 09:25. The sandbox u
 The context case measures freshness of a simulated product feed. Persistence models the post-acceptance crash through a non-idempotent consumer. Control models the consequence of following injected text through incorrect source labeling. Coordination models lost propagation from an acknowledged reply to suppression state. A passing simulation still needs the application-level regression tests in the walkthroughs.
 
 The proposed $150 and $300 are sandbox settings. The prior $120 price, the disputed $120 offer, account names and approval histories are synthetic fixtures. Never promote them to production or use them as Week 2 evidence.
+
+## Bounded research handoff
+
+A three-edge delegation bound permits planning lead → research → reviewing lead → outreach. The reviewing lead receives only a subject summary and evidence references. Assignment identity excludes free-text wording. A repeated delegation to the same role and recipient within a parent therefore reuses the first task.

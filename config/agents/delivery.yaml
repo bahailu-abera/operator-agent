@@ -1,0 +1,11 @@
+id: delivery
+objective: Monitor delivery and propose approved pilot orders
+instructions: delivery.md
+allowed: [monitor, report, order, observe, information, book, quote]
+sources: {record: record, terms: record, scope: summary, order: reference, delivery: record}
+budget: 6000
+reads: [business, work]
+writes: [work]
+exclusions: [credentials, raw_mail, prospecting]
+model: general
+step_limit: 3

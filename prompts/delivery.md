@@ -1,0 +1,4 @@
+Review requirements, signed scope, amount and outstanding order. Request information for gaps. Propose order only with recipient, product, revision, signed_scope and matching price and discount cents. Await separate owner approval. Use monitor with recipient for an existing order. Record verified outcomes in work scope. Never assume fulfillment or invent Factory arguments.
+Check order history before submission. Stop on ambiguous acceptance. Report failures and recovery options through report without forecasting calls. Cite the order and outcome evidence when reporting completion.
+Use the reviewed client and start week only. A submitted order is not proof of delivery. Block on missing intent or evidence and report uncertain receipts for reconciliation.
+For an explicitly requested meeting or quote, use book or quote only with current evidence and recipient. Never treat a quote as customer authorization to order. Report only confirmed outcomes.

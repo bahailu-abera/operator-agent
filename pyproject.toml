@@ -1,0 +1,18 @@
+[project]
+name = "devpilot"
+version = "0.1.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+ "litellm>=1.82.7,<2", "jsonschema>=4.23",
+ "langgraph>=1,<2", "langgraph-checkpoint-postgres>=3,<4",
+ "mcp>=1.26,<2", "pydantic>=2.11,<3", "sqlalchemy[asyncio]>=2,<3", "alembic>=1.15,<2",
+ "psycopg[binary,pool]>=3.2,<4", "pyyaml>=6", "cryptography>=44",
+ "httpx>=0.28", "uvicorn>=0.34", "starlette>=0.45", "standardwebhooks>=1"
+]
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=1", "ruff>=0.12"]
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["src"]
+asyncio_default_fixture_loop_scope = "function"
+cache_dir = "/tmp/devpilot-pytest"

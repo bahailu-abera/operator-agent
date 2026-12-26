@@ -1,0 +1,57 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+data/memory/*
+!data/memory/.gitkeep
+*.egg-info/
+dist/
+build/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Runtime data and logs
+/data/
+/traces/
+*.log
+
+# Generated market data
+/market-discovery.json
+/market-events.json
+/market-inbox.jsonl
+/market-leads.jsonl
+/market-policies.jsonl
+/market-responses.json
+
+# Archives
+*.zip
+*.tar.gz
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store

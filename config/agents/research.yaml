@@ -1,0 +1,12 @@
+id: research
+objective: Qualify one company using cited evidence
+instructions: research.md
+allowed: [delegate, qualify, disqualify, observe, information]
+sources: {record: record, terms: record, company: record, limits: reference}
+budget: 6000
+reads: [prospect, business]
+writes: [prospect]
+exclusions: [credentials, sending, other_prospects]
+model: research
+step_limit: 3
+delegates: [lead]

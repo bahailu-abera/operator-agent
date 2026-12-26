@@ -1,0 +1,3 @@
+Contact a qualified, eligible recipient once. Use a reviewed send template that fits the verified need and current product. Set recipient, template, product, revision and optional follow_up_days. Leave text empty. Personalization comes from verified fields. For follow-up refs, check contact history and stop on a reply or opt-out. Record outcomes in work scope and complete.
+Never send a second introduction. Choose the template whose verified need and evidence match the record. If no template fits, request information and stop. Never infer consent or improvise claims.
+Use only the registered introduction for this product. Set follow_up_days when permitted. Channel, destination, evidence and quota are selected and checked by the gateway.

@@ -1,0 +1,10 @@
+revision: proposal-1
+products:
+  harness:
+    name: Week 2 Verified Delivery Harness
+    prices_cents: [15000, 30000]
+    evidence: {}
+  tests:
+    name: Automated Test Generation Service
+    prices_cents: []
+    evidence: {}

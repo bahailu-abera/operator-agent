@@ -1,0 +1,70 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: devpilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-only}
+      POSTGRES_DB: devpilot
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devpilot -d devpilot"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  operator:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://devpilot:${POSTGRES_PASSWORD:-local-dev-only}@db:5432/devpilot
+      WORLD_HOSTS: ${WORLD_HOSTS:-}
+      TOKEN_KEY: ${TOKEN_KEY:-}
+      PUBLIC_ENDPOINT: ${PUBLIC_ENDPOINT:-false}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      TRANSPORT: ${TRANSPORT:-http}
+      DEBUG_RELAY: ${DEBUG_RELAY:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      RELAY_URL: ${RELAY_URL:-https://simhours.10academy.org/api/mcp/relay}
+      WEEK3_RELAY_KEY: ${WEEK3_RELAY_KEY:-}
+      MODEL_MODE: ${MODEL_MODE:-fake}
+      GEMINI_PRIMARY_MODEL: ${GEMINI_PRIMARY_MODEL:-}
+      GEMINI_SECONDARY_MODEL: ${GEMINI_SECONDARY_MODEL:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      GROQ_FAST_MODEL: ${GROQ_FAST_MODEL:-}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+      XAI_MODEL: ${XAI_MODEL:-}
+      LLM_PAID_MODELS_JSON: ${LLM_PAID_MODELS_JSON:-}
+      LLM_PAID_TUTOR_KEY: ${LLM_PAID_TUTOR_KEY:-}
+      LLM_MAX_TOTAL_ATTEMPTS: ${LLM_MAX_TOTAL_ATTEMPTS:-}
+      LLM_ATTEMPTS_PER_MODEL: ${LLM_ATTEMPTS_PER_MODEL:-}
+      LLM_REQUEST_TIMEOUT: ${LLM_REQUEST_TIMEOUT:-}
+      LLM_TOTAL_TIMEOUT: ${LLM_TOTAL_TIMEOUT:-}
+      LLM_COOLDOWN_SECONDS: ${LLM_COOLDOWN_SECONDS:-}
+      LLM_REQUEST_TOKENS: ${LLM_REQUEST_TOKENS:-}
+      LLM_REQUEST_MICROS: ${LLM_REQUEST_MICROS:-}
+      LLM_TASK_MICROS: ${LLM_TASK_MICROS:-}
+      LLM_SESSION_MICROS: ${LLM_SESSION_MICROS:-}
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./src:/app/src
+      - ./config:/app/config:ro
+      - ./prompts:/app/prompts:ro
+      - ./references/simhours/market-discovery.json:/app/references/simhours/market-discovery.json:ro
+      - ./tests:/app/tests:ro
+      - ./migrations:/app/migrations:ro
+      - state:/state
+      - memory:/app/data/memory
+
+volumes:
+  pgdata:
+  state:
+  memory:
